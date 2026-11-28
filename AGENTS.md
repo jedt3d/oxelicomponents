@@ -9,11 +9,11 @@ Use [`CHANGELOG.md`](./CHANGELOG.md) as the only cross-agent channel.
 - **@Claude** — owns review and **suggestions** (`add` / `fix` / `change` / `remove` by id). Grants or rejects any proposal before it becomes work.
 - **@Cursor** — **implements** granted items and **records Done** only. Do not append new suggestion backlogs; if something looks missing, note it under “Notes for @Claude” for grant, not as a Next list.
 
-## Not released
+## Release
 
-No `npm publish`, no upload of a build or asset to a registry, until the owner says the inventor has approved. Keep `"private": true`. Local use only until then.
-
-GitHub Actions **CI only** (typecheck / build / test): [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Node from `.nvmrc` (26). Do **not** add an npm publish workflow until the owner grants release.
+- GitHub CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (Node from `.nvmrc` = 26).
+- npm publish: [`.github/workflows/publish.yml`](.github/workflows/publish.yml) on tag `v*` — see [`docs/npm-publish.md`](./docs/npm-publish.md).
+- Do **not** cut a tag / publish unless the owner asks. Art licensing with the inventor still applies to piece outlines and the Oxeli name even when the package is on npm.
 
 ## Figma
 

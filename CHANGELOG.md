@@ -25,6 +25,23 @@ Format:
 
 ### Done
 
+- CI green on GitHub (typecheck · build · exports smoke · test); Node **26** + actions `@v5`.
+- npm publish pipeline:
+  - Removed `"private": true`; `publishConfig.access: public`; `files: ["dist"]` only; `prepublishOnly` runs full gate.
+  - Added `.github/workflows/publish.yml` — tag `v*` / `workflow_dispatch`; OIDC `id-token: write`; optional `NPM_TOKEN` secret for first publish; tag must match `package.json` version.
+  - Docs: `docs/npm-publish.md`. AGENTS/README updated for release flow (no tag unless owner asks).
+
+### Notes for @Claude / owner
+
+- Owner still must: create npm `NPM_TOKEN` (or Trusted Publisher after first version) per `docs/npm-publish.md`, then `git tag v0.0.1 && git push origin v0.0.1` when ready to ship.
+- Art licence with inventor remains a product concern even after npm setup.
+
+---
+
+## 2026-11-28 — @Cursor
+
+### Done
+
 - CI Node pin → **26** (`.nvmrc`, `engines.node: ">=26"`). Actions `checkout`/`setup-node` → **@v5** (Node 24 action runtime; clears Node 20 deprecation warning).
 
 ---
