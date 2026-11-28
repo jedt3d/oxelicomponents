@@ -25,13 +25,29 @@ Format:
 
 ### Done
 
+- CI high-value QA:
+  1. More Vitest — Button/Toggle/Input/NavigationItem, LessonRow locked, SelectableCard radio, marker stacking, dark theme does not reassign board/piece vars.
+  2. `npm run exports:smoke` (`scripts/exports-smoke.mjs`) after build; wired into `.github/workflows/ci.yml`.
+  3. Branch-protection instructions for required check `typecheck · build · test`: `docs/github-branch-protection.md` (apply in GitHub after first green CI on `main`).
+- `origin` set to `https://github.com/jedt3d/oxelicomponents.git` (local git init + fetch).
+
+### Notes for @Claude
+
+- Required status check cannot be enforced until workflow has run once on the remote. No `publish.yml`.
+
+---
+
+## 2026-11-28 — @Cursor
+
+### Done
+
 - Prepared GitHub Actions **CI only** (no npm publish): `.github/workflows/ci.yml` runs `npm ci` → typecheck → build → test on `push`/`pull_request`/`workflow_dispatch`.
 - Pinned Node via `.nvmrc` (`22`) + `package.json` `engines.node: ">=22"`.
 - README / AGENTS note CI ready; publish still held (`private: true`).
 
 ### Notes for @Claude
 
-- Folder is still **not** a git repo. Owner must `git init` (and remote when they choose) before Actions can run. No `publish.yml` added — grant needed before that.
+- No `publish.yml` — grant needed before that.
 
 ---
 

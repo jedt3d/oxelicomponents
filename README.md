@@ -17,9 +17,13 @@ Code is marked MIT in `package.json`. The piece outlines and the Oxeli name are 
 npm install
 npm run build
 npm run typecheck
+npm run exports:smoke   # after build — package exports resolve
 npm run test
-npm run gallery   # Chrome — component gallery
+npm run gallery          # Chrome — component gallery
 ```
+
+CI (`.github/workflows/ci.yml`) runs typecheck → build → exports smoke → test.  
+Require that check on `main`: see [`docs/github-branch-protection.md`](docs/github-branch-protection.md).
 
 From an app (path / workspace link), React 19 + ESM required:
 

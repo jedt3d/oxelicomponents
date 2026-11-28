@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import themesCss from "../tokens/themes.css?raw";
 import { Board } from "./Board";
 import { cellOf, coordinateAtCell, isDarkSquare } from "./types";
 
@@ -39,5 +40,32 @@ describe("Board", () => {
     // top-right cell with Negative at bottom is 11
     fireEvent.click(buttons[7]!);
     expect(onSquareClick).toHaveBeenCalledWith("11");
+  });
+
+  it("stacks selected, last-move, and check markers on one square", () => {
+    render(
+      <Board
+        label="board"
+        selected="45"
+        lastMove={{ from: "44", to: "45" }}
+        checkSquare="45"
+      />,
+    );
+    const square = screen.getByRole("button", { name: "45" });
+    expect(square.querySelector(".oxeli-marker--last-move")).not.toBeNull();
+    expect(square.querySelector(".oxeli-marker--selected")).not.toBeNull();
+    expect(square.querySelector(".oxeli-marker--check")).not.toBeNull();
+    expect(square.querySelectorAll(".oxeli-marker")).toHaveLength(3);
+  });
+});
+
+describe("theme board tokens", () => {
+  it("does not reassign board/piece vars in the dark block", () => {
+    const dark = themesCss.split('[data-oxeli-theme="dark"]')[1] ?? "";
+    expect(dark).not.toMatch(/--oxeli-piece-ink\s*:/);
+    expect(dark).not.toMatch(/--oxeli-piece-face\s*:/);
+    expect(dark).not.toMatch(/--oxeli-board-light\s*:/);
+    expect(dark).not.toMatch(/--oxeli-board-hatch\s*:/);
+    expect(dark).not.toMatch(/--oxeli-marker-/);
   });
 });

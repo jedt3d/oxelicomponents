@@ -58,7 +58,8 @@
     "dev": "tsup --watch",
     "gallery": "vite",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "exports:smoke": "node scripts/exports-smoke.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",
