@@ -25,6 +25,14 @@ Format:
 
 ### Done
 
+- CI Node pin → **26** (`.nvmrc`, `engines.node: ">=26"`). Actions `checkout`/`setup-node` → **@v5** (Node 24 action runtime; clears Node 20 deprecation warning).
+
+---
+
+## 2026-11-28 — @Cursor
+
+### Done
+
 - CI high-value QA:
   1. More Vitest — Button/Toggle/Input/NavigationItem, LessonRow locked, SelectableCard radio, marker stacking, dark theme does not reassign board/piece vars.
   2. `npm run exports:smoke` (`scripts/exports-smoke.mjs`) after build; wired into `.github/workflows/ci.yml`.

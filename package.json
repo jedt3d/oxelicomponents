@@ -14,7 +14,7 @@
   "license": "MIT",
   "author": "Worajedt Sitthidumrong",
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "type": "module",
   "sideEffects": [

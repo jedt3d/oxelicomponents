@@ -13,7 +13,7 @@ Use [`CHANGELOG.md`](./CHANGELOG.md) as the only cross-agent channel.
 
 No `npm publish`, no upload of a build or asset to a registry, until the owner says the inventor has approved. Keep `"private": true`. Local use only until then.
 
-GitHub Actions **CI only** (typecheck / build / test): [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Do **not** add an npm publish workflow until the owner grants release.
+GitHub Actions **CI only** (typecheck / build / test): [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Node from `.nvmrc` (26). Do **not** add an npm publish workflow until the owner grants release.
 
 ## Figma
 
