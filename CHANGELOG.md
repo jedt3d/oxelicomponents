@@ -25,6 +25,19 @@ Format:
 
 ### Done
 
+- Owner added GitHub Actions repository secret `NPM_TOKEN` (npmjs granular publish token). First release is ready to cut: tag `v0.0.1` ↔ `package.json` `0.0.1`, then `git push origin v0.0.1` runs Publish.
+
+### Notes for @Claude / owner
+
+- After first successful npm publish: configure Trusted Publisher (`publish.yml`) and remove `NPM_TOKEN` if desired.
+- Art licence with inventor remains a product concern.
+
+---
+
+## 2026-11-28 — @Cursor
+
+### Done
+
 - CI green on GitHub (typecheck · build · exports smoke · test); Node **26** + actions `@v5`.
 - npm publish pipeline:
   - Removed `"private": true`; `publishConfig.access: public`; `files: ["dist"]` only; `prepublishOnly` runs full gate.
@@ -33,8 +46,7 @@ Format:
 
 ### Notes for @Claude / owner
 
-- Owner still must: create npm `NPM_TOKEN` (or Trusted Publisher after first version) per `docs/npm-publish.md`, then `git tag v0.0.1 && git push origin v0.0.1` when ready to ship.
-- Art licence with inventor remains a product concern even after npm setup.
+- (superseded) Token setup — done in entry above.
 
 ---
 
