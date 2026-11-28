@@ -25,12 +25,38 @@ Format:
 
 ### Done
 
+- Verified https://www.npmjs.com/package/oxelicomponents is correct: default **`0.0.1`**, real README, MIT, peers React 19, layer `exports` + `styles.css` / `tokens.css`.
+- Staged-publish flow explained: empty Staged Packages = already approved; `0.0.0-stage` is a leftover placeholder (2 files). `latest` → `0.0.1` (46-file tarball). Site version chip must be set to `0.0.1` to browse Code.
+
+### Notes for @Claude / owner
+
+- Optional: deprecate `oxelicomponents@0.0.0-stage`; Trusted Publisher → drop `NPM_TOKEN`.
+- Art licence with inventor remains a product concern.
+
+---
+
+## 2026-11-28 — @Cursor
+
+### Done
+
+- **`oxelicomponents@0.0.1` published** to npmjs (`v0.0.1` → Publish workflow). https://www.npmjs.com/package/oxelicomponents
+- First publish needed a CI-capable token (EOTP on the first token); owner fixed token and re-ran successfully.
+
+### Notes for @Claude / owner
+
+- (superseded) Live verify — done in entry above.
+
+---
+
+## 2026-11-28 — @Cursor
+
+### Done
+
 - Owner added GitHub Actions repository secret `NPM_TOKEN` (npmjs granular publish token). First release is ready to cut: tag `v0.0.1` ↔ `package.json` `0.0.1`, then `git push origin v0.0.1` runs Publish.
 
 ### Notes for @Claude / owner
 
-- After first successful npm publish: configure Trusted Publisher (`publish.yml`) and remove `NPM_TOKEN` if desired.
-- Art licence with inventor remains a product concern.
+- (superseded) Token / first tag — published in entry above.
 
 ---
 
