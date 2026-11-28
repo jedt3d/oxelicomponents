@@ -6,3 +6,9 @@ dist/
 .vite/
 .turbo/
 coverage/
+
+# The agents' hand-off log: a working file that stays on this machine
+CHANGELOG.md
+
+# Local agent settings
+.claude/
