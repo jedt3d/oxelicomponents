@@ -347,7 +347,7 @@ The layers, the single `Board`, the `data-oxeli-theme` switch and the plain `.ox
 
 #### A. Nothing may be released yet (do these first)
 
-The game is contract work for the inventor on verbal permission, and the piece outlines are the inventor's own (ADR-0005 in `OxeliChess`). The owner's rule is that nothing is published until the inventor approves. `github.com/jedt3d/oxelicomponents` is a **public** repository.
+The piece outlines are the inventor's own work (ADR-0005 in `OxeliChess`). The owner's rule is that nothing is published until the inventor approves. `github.com/jedt3d/oxelicomponents` is a **public** repository.
 
 - **A1 add** `"private": true` to `package.json`. Today a bare `npm publish` would send the package to the public registry.
 - **A2 change** `AGENTS.md`: "Publish only these" → "Export only these", and add a section "Not released": no `npm publish`, no push to the public repository, no upload of a build or an asset, until the owner says the inventor has approved.
