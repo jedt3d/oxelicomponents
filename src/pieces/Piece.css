@@ -1,0 +1,18 @@
+.oxeli-piece {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.oxeli-piece--positive {
+  background: var(--oxeli-piece-face);
+  border: 2px solid var(--oxeli-piece-ink);
+}
+
+.oxeli-piece--negative {
+  background: var(--oxeli-piece-ink);
+  border: 2px solid var(--oxeli-piece-ink);
+}

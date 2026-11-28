@@ -1,0 +1,6 @@
+.oxeli-surface {
+  background: var(--oxeli-ui-surface);
+  color: var(--oxeli-ui-text);
+  border-radius: var(--oxeli-ui-radius-2);
+  box-sizing: border-box;
+}

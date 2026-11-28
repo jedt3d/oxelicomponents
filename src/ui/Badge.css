@@ -1,0 +1,19 @@
+.oxeli-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 var(--oxeli-ui-space-3);
+  border-radius: 999px;
+}
+
+.oxeli-badge--positive {
+  color: var(--oxeli-piece-ink);
+  background: var(--oxeli-piece-face);
+  border: 1px solid var(--oxeli-piece-ink);
+}
+
+.oxeli-badge--negative {
+  color: var(--oxeli-piece-face);
+  background: var(--oxeli-piece-ink);
+}

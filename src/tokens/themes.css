@@ -1,0 +1,129 @@
+:root,
+[data-oxeli-theme="light"] {
+  /* Oxeli / Board — one mode (same in light and dark) */
+  --oxeli-piece-ink: #764626;
+  --oxeli-piece-face: #faf1e8;
+  --oxeli-board-light: #faf1e8;
+  --oxeli-board-hatch: #764626;
+  --oxeli-marker-move: #764626;
+  --oxeli-marker-accent: #d48e38;
+  --oxeli-marker-check: #b3261e;
+
+  /* Oxeli / UI — light */
+  --oxeli-ui-bg: #efe7dc;
+  --oxeli-ui-surface: #fffbf6;
+  --oxeli-ui-surface-alt: #f6efe5;
+  --oxeli-ui-text: #33251c;
+  --oxeli-ui-muted-text: #756151;
+  --oxeli-ui-border: #d8cbbb;
+  --oxeli-ui-accent: #764626;
+  --oxeli-ui-on-accent: #fffbf6;
+  --oxeli-ui-accent-hover: #60351d;
+  --oxeli-ui-accent-soft: #ead8c5;
+  --oxeli-ui-nav: #2d211a;
+  --oxeli-ui-nav-text: #f7ede0;
+  --oxeli-ui-nav-muted: #cdbba8;
+  --oxeli-ui-nav-active: #63422c;
+  --oxeli-ui-danger: #a52d24;
+  --oxeli-ui-danger-soft: #fae5df;
+  --oxeli-ui-success: #36583c;
+  --oxeli-ui-success-soft: #e4eddf;
+  --oxeli-ui-overlay: #211b15;
+
+  --oxeli-ui-space-2: 8px;
+  --oxeli-ui-space-3: 12px;
+  --oxeli-ui-space-4: 16px;
+  --oxeli-ui-space-5: 24px;
+  --oxeli-ui-space-6: 32px;
+  --oxeli-ui-space-7: 40px;
+  --oxeli-ui-radius-1: 8px;
+  --oxeli-ui-radius-2: 12px;
+  --oxeli-ui-radius-3: 20px;
+
+  --oxeli-font-sans: "Noto Sans", "Noto Sans Thai", sans-serif;
+  --oxeli-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --oxeli-line-height: 1.4;
+
+  --oxeli-layout-nav-width: 224px;
+  --oxeli-layout-header-height: 56px;
+  --oxeli-layout-board-size: 800px;
+  --oxeli-layout-panel-width: 608px;
+}
+
+[data-oxeli-theme="dark"] {
+  /* Board collection unchanged — do not invert piece/board colours */
+  --oxeli-ui-bg: #1c1916;
+  --oxeli-ui-surface: #29231e;
+  --oxeli-ui-surface-alt: #332b24;
+  --oxeli-ui-text: #f5ede1;
+  --oxeli-ui-muted-text: #c8bbaa;
+  --oxeli-ui-border: #51453a;
+  --oxeli-ui-accent: #d9a668;
+  --oxeli-ui-on-accent: #241a12;
+  --oxeli-ui-accent-hover: #e4b77f;
+  --oxeli-ui-accent-soft: #493523;
+  --oxeli-ui-nav: #15120f;
+  --oxeli-ui-nav-text: #f7ede0;
+  --oxeli-ui-nav-muted: #cdbba8;
+  --oxeli-ui-nav-active: #63422c;
+  --oxeli-ui-danger: #f0a398;
+  --oxeli-ui-danger-soft: #482a26;
+  --oxeli-ui-success: #b7d0ad;
+  --oxeli-ui-success-soft: #28372a;
+  --oxeli-ui-overlay: #000000;
+}
+
+.oxeli-text-display {
+  font-family: var(--oxeli-font-sans);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: var(--oxeli-line-height);
+}
+.oxeli-text-h1 {
+  font-family: var(--oxeli-font-sans);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: var(--oxeli-line-height);
+}
+.oxeli-text-h2 {
+  font-family: var(--oxeli-font-sans);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: var(--oxeli-line-height);
+}
+.oxeli-text-h3 {
+  font-family: var(--oxeli-font-sans);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: var(--oxeli-line-height);
+}
+.oxeli-text-body {
+  font-family: var(--oxeli-font-sans);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: var(--oxeli-line-height);
+}
+.oxeli-text-label {
+  font-family: var(--oxeli-font-sans);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: var(--oxeli-line-height);
+}
+.oxeli-text-small {
+  font-family: var(--oxeli-font-sans);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: var(--oxeli-line-height);
+}
+.oxeli-text-caption {
+  font-family: var(--oxeli-font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: var(--oxeli-line-height);
+}
+.oxeli-text-mono {
+  font-family: var(--oxeli-font-mono);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: var(--oxeli-line-height);
+}

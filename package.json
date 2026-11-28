@@ -1,0 +1,85 @@
+{
+  "name": "oxelicomponents",
+  "version": "0.0.1",
+  "private": true,
+  "description": "React + TypeScript GUI components for Oxeli Chess",
+  "homepage": "https://github.com/jedt3d/oxelicomponents#readme",
+  "bugs": {
+    "url": "https://github.com/jedt3d/oxelicomponents/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jedt3d/oxelicomponents.git"
+  },
+  "license": "MIT",
+  "author": "Worajedt Sitthidumrong",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "figma"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "default": "./dist/tokens/index.js"
+    },
+    "./pieces": {
+      "types": "./dist/pieces/index.d.ts",
+      "default": "./dist/pieces/index.js"
+    },
+    "./board": {
+      "types": "./dist/board/index.d.ts",
+      "default": "./dist/board/index.js"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "default": "./dist/ui/index.js"
+    },
+    "./patterns": {
+      "types": "./dist/patterns/index.d.ts",
+      "default": "./dist/patterns/index.js"
+    },
+    "./styles.css": "./dist/index.css",
+    "./tokens.css": "./dist/tokens/index.css"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "gallery": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.2.0",
+    "@testing-library/user-event": "^14.6.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "jsdom": "^26.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true,
+    "esbuild@0.25.12": true
+  }
+}

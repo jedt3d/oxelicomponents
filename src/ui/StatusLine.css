@@ -1,0 +1,13 @@
+.oxeli-status-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  width: 100%;
+  max-width: 800px;
+  padding: 0 var(--oxeli-ui-space-4);
+  border-radius: var(--oxeli-ui-radius-2);
+  background: var(--oxeli-ui-surface);
+  color: var(--oxeli-ui-text);
+  box-sizing: border-box;
+}

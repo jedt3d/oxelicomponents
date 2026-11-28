@@ -1,0 +1,39 @@
+.oxeli-toggle {
+  position: relative;
+  width: 64px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--oxeli-ui-border);
+  cursor: pointer;
+}
+
+.oxeli-toggle--on {
+  background: var(--oxeli-ui-accent);
+}
+
+.oxeli-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.oxeli-toggle:focus-visible {
+  outline: 2px solid var(--oxeli-ui-accent);
+  outline-offset: 2px;
+}
+
+.oxeli-toggle__thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--oxeli-ui-surface);
+  transition: transform 120ms ease;
+}
+
+.oxeli-toggle--on .oxeli-toggle__thumb {
+  transform: translateX(28px);
+}

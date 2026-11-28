@@ -1,0 +1,64 @@
+.oxeli-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--oxeli-ui-space-2);
+  min-height: 56px;
+  padding: 0 var(--oxeli-ui-space-5);
+  border-radius: var(--oxeli-ui-radius-2);
+  border: 1px solid transparent;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.oxeli-button:focus-visible {
+  outline: 2px solid var(--oxeli-ui-accent);
+  outline-offset: 2px;
+}
+
+.oxeli-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.oxeli-button--primary {
+  background: var(--oxeli-ui-accent);
+  color: var(--oxeli-ui-on-accent);
+}
+
+.oxeli-button--primary:hover:not(:disabled) {
+  background: var(--oxeli-ui-accent-hover);
+}
+
+.oxeli-button--primary:active:not(:disabled) {
+  background: var(--oxeli-ui-accent-hover);
+  opacity: 0.9;
+}
+
+.oxeli-button--secondary {
+  background: var(--oxeli-ui-surface-alt);
+  color: var(--oxeli-ui-text);
+  border-color: var(--oxeli-ui-border);
+}
+
+.oxeli-button--secondary:hover:not(:disabled) {
+  background: var(--oxeli-ui-accent-soft);
+}
+
+.oxeli-button--ghost {
+  background: transparent;
+  color: var(--oxeli-ui-text);
+}
+
+.oxeli-button--ghost:hover:not(:disabled) {
+  background: var(--oxeli-ui-accent-soft);
+}
+
+.oxeli-button--danger {
+  background: var(--oxeli-ui-danger);
+  color: var(--oxeli-ui-on-accent);
+}
+
+.oxeli-button--danger:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
