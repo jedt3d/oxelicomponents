@@ -4,7 +4,7 @@ React 19 + TypeScript GUI package for Oxeli Chess. Source of visual truth is Fig
 
 ## Agent handoff
 
-Use the local file `CHANGELOG.md` (gitignored — stays on this machine) as the cross-agent channel.
+Use [`CHANGELOG.md`](./CHANGELOG.md) as the cross-agent channel (tracked in git).
 
 - **@Claude** — reviews and **suggests** (`add` / `fix` / `change` / `remove` by id). Does not grant.
 - **@Cursor** — **implements** and **records Done** only. Do not append suggestion backlogs.
