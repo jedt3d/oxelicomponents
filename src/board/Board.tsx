@@ -25,6 +25,8 @@ export type BoardProps = Omit<ComponentProps<"div">, "children"> & {
   bottomSide?: PieceSide;
   /** Accessible name from the app (no baked-in English). */
   label?: string;
+  /** Accessible name for a square; defaults to the coordinate digits. */
+  squareLabel?: (coordinate: Coordinate, piece: BoardPiece | undefined) => string;
   overlay?: ReactNode;
   onSquareClick?: (coordinate: Coordinate) => void;
 };
@@ -39,6 +41,7 @@ export function Board({
   showCoordinates = true,
   bottomSide = "positive",
   label,
+  squareLabel,
   overlay,
   onSquareClick,
   className,
@@ -59,7 +62,12 @@ export function Board({
 
   return (
     <div className={cx("oxeli-board", className)} {...rest}>
-      <div className="oxeli-board__frame">
+      <div
+        className={cx(
+          "oxeli-board__frame",
+          !showCoordinates && "oxeli-board__frame--bare",
+        )}
+      >
         {showCoordinates ? (
           <div className="oxeli-board__row-labels" aria-hidden="true">
             {rowLabels.map((row, i) => (
@@ -68,14 +76,12 @@ export function Board({
               </span>
             ))}
           </div>
-        ) : (
-          <div className="oxeli-board__row-labels oxeli-board__row-labels--spacer" />
-        )}
+        ) : null}
 
         <div className="oxeli-board__main">
           <div className="oxeli-board__grid" role="group" aria-label={label}>
             {CELLS.map((y) => (
-              <div key={y} className="oxeli-board__row" role="row">
+              <div key={y} className="oxeli-board__row">
                 {CELLS.map((x) => {
                   const coordinate = coordinateAtCell(x, y, bottomSide);
                   const { column, row } = parseCoordinate(coordinate);
@@ -96,26 +102,27 @@ export function Board({
                         "oxeli-square",
                         dark ? "oxeli-square--dark" : "oxeli-square--light",
                       )}
-                      aria-label={coordinate}
+                      aria-label={squareLabel?.(coordinate, piece) ?? coordinate}
                       onClick={() => onSquareClick?.(coordinate)}
                     >
                       {isLast ? <span className="oxeli-marker oxeli-marker--last-move" /> : null}
                       {isSelected ? (
                         <span className="oxeli-marker oxeli-marker--selected" />
                       ) : null}
+                      {piece ? (
+                        <Piece kind={piece.kind} side={piece.side} size="72%" />
+                      ) : null}
                       {isCheck ? <span className="oxeli-marker oxeli-marker--check" /> : null}
                       {isMove ? <span className="oxeli-marker oxeli-marker--move" /> : null}
                       {isCapture ? (
                         <span className="oxeli-marker oxeli-marker--capture" />
-                      ) : null}
-                      {piece ? (
-                        <Piece kind={piece.kind} side={piece.side} size="72%" />
                       ) : null}
                     </button>
                   );
                 })}
               </div>
             ))}
+            {overlay ? <div className="oxeli-board__overlay">{overlay}</div> : null}
           </div>
 
           {showCoordinates ? (
@@ -129,7 +136,6 @@ export function Board({
           ) : null}
         </div>
       </div>
-      {overlay ? <div className="oxeli-board__overlay">{overlay}</div> : null}
     </div>
   );
 }

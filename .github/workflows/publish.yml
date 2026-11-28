@@ -4,7 +4,6 @@ on:
   push:
     tags:
       - "v*"
-  workflow_dispatch:
 
 concurrency:
   group: publish-${{ github.ref }}
@@ -35,7 +34,6 @@ jobs:
         run: npm ci
 
       - name: Verify tag matches package.json
-        if: startsWith(github.ref, 'refs/tags/v')
         run: |
           TAG="${GITHUB_REF_NAME#v}"
           PKG="$(node -p "require('./package.json').version")"
@@ -57,6 +55,5 @@ jobs:
       - name: Publish to npm
         run: npm publish --access public
         env:
-          # Optional fallback for first publish before Trusted Publisher is linked.
-          # Prefer OIDC (id-token) once configured on npmjs.com — no token needed then.
+          # Optional fallback until Trusted Publisher is linked.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

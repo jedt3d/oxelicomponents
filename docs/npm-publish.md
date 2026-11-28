@@ -1,7 +1,7 @@
 # Publish `oxelicomponents` to npmjs.com
 
 Pipeline: [`.github/workflows/publish.yml`](../.github/workflows/publish.yml)  
-Triggers: push tag `v*` (e.g. `v0.0.1`) or manual `workflow_dispatch`.
+Triggers: push tag `v*` only (e.g. `v0.0.2`). No manual `workflow_dispatch`.
 
 ## One-time setup (owner)
 
@@ -43,11 +43,11 @@ Provenance is automatic with trusted publishing on a public repo.
 3. Tag and push:
 
 ```bash
-git tag v0.0.1
-git push origin v0.0.1
+git tag v0.0.2
+git push origin v0.0.2
 ```
 
-Tag **without** the `v` must equal `package.json` `version` (`v0.0.1` ↔ `0.0.1`). The workflow fails if they differ.
+Tag **without** the `v` must equal `package.json` `version` (`v0.0.2` ↔ `0.0.2`). The workflow fails if they differ.
 
 4. Watch [Actions → Publish](https://github.com/jedt3d/oxelicomponents/actions)
 

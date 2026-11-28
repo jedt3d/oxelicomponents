@@ -1,9 +1,9 @@
 .oxeli-view-switch {
   display: inline-flex;
-  gap: var(--oxeli-ui-space-2);
+  gap: var(--oxeli-ui-space-8);
   align-items: center;
 }
 
 .oxeli-view-switch .oxeli-button {
-  min-width: 0;
+  min-width: 108px;
 }

@@ -2,13 +2,19 @@
   position: relative;
   width: min(100%, var(--oxeli-layout-board-size));
   color: var(--oxeli-ui-text);
+  container-type: inline-size;
+  container-name: oxeli-board;
 }
 
 .oxeli-board__frame {
   display: grid;
   grid-template-columns: 24px 1fr;
-  gap: var(--oxeli-ui-space-2);
+  gap: var(--oxeli-ui-space-8);
   align-items: stretch;
+}
+
+.oxeli-board__frame--bare {
+  grid-template-columns: 1fr;
 }
 
 .oxeli-board__row-labels {
@@ -18,26 +24,19 @@
   justify-items: end;
 }
 
-.oxeli-board__row-labels--spacer {
-  visibility: hidden;
-}
-
 .oxeli-board__main {
   display: flex;
   flex-direction: column;
-  gap: var(--oxeli-ui-space-2);
+  gap: var(--oxeli-ui-space-8);
   min-width: 0;
 }
 
 .oxeli-board__grid {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
   aspect-ratio: 1;
-  border: 1px solid var(--oxeli-ui-border);
-  border-radius: var(--oxeli-ui-radius-1);
-  overflow: hidden;
-  background: var(--oxeli-ui-surface);
 }
 
 .oxeli-board__row {
@@ -88,9 +87,9 @@
     var(--oxeli-board-light);
 }
 
-@media (max-width: 360px) {
+@container oxeli-board (max-width: 360px) {
   .oxeli-square--dark {
-    background: var(--oxeli-board-hatch);
+    background: color-mix(in srgb, var(--oxeli-board-hatch) 33%, var(--oxeli-board-light));
   }
 }
 
@@ -99,21 +98,30 @@
   inset: 0;
   pointer-events: none;
   box-sizing: border-box;
+  z-index: 0;
 }
 
 .oxeli-marker--last-move {
   background: var(--oxeli-marker-accent);
   opacity: 0.35;
+  z-index: 0;
 }
 
 .oxeli-marker--selected {
   box-shadow: inset 0 0 0 3px var(--oxeli-marker-accent);
+  z-index: 0;
+}
+
+.oxeli-square > .oxeli-piece {
+  position: relative;
+  z-index: 1;
 }
 
 .oxeli-marker--check {
   inset: 10%;
   border-radius: 50%;
   border: 2px dashed var(--oxeli-marker-check);
+  z-index: 2;
 }
 
 .oxeli-marker--move {
@@ -124,6 +132,7 @@
   border-radius: 50%;
   background: var(--oxeli-marker-move);
   opacity: 0.45;
+  z-index: 2;
 }
 
 .oxeli-marker--capture {
@@ -131,6 +140,7 @@
   border-radius: 50%;
   border: 3px solid var(--oxeli-marker-move);
   opacity: 0.55;
+  z-index: 2;
 }
 
 .oxeli-board__overlay {

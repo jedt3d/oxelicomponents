@@ -85,6 +85,7 @@ function App() {
           <section id="gallery-settings" style={{ maxWidth: 480 }}>
             <SettingRow
               label="Move hints"
+              description="Show legal targets when a piece is selected"
               control={<Toggle checked={hints} onCheckedChange={setHints} />}
             />
           </section>
@@ -113,7 +114,7 @@ function App() {
           </section>
 
           <section id="gallery-moves" style={{ maxWidth: 320 }}>
-            <MoveRow number={1} positive="44" negative="55" />
+            <MoveRow number="1." positive="44" negative="55" />
           </section>
 
           <section id="gallery-players" style={{ maxWidth: 400, display: "grid", gap: 8 }}>

@@ -28,7 +28,7 @@ export function LessonRow({
       disabled={disabled ?? locked}
       className={cx(
         "oxeli-lesson-row",
-        "oxeli-text-body",
+        "oxeli-text-small",
         state === "current" && "oxeli-lesson-row--current",
         state === "completed" && "oxeli-lesson-row--completed",
         locked && "oxeli-lesson-row--locked",
@@ -37,9 +37,11 @@ export function LessonRow({
       data-state={state}
       {...rest}
     >
-      {leading ? <span className="oxeli-lesson-row__leading">{leading}</span> : null}
+      {leading != null ? (
+        <span className="oxeli-lesson-row__leading oxeli-text-caption">{leading}</span>
+      ) : null}
       <span className="oxeli-lesson-row__label">{label}</span>
-      {trailing ? (
+      {trailing != null ? (
         <span className="oxeli-lesson-row__trailing oxeli-text-caption">{trailing}</span>
       ) : null}
     </button>

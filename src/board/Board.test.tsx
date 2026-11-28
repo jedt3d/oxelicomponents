@@ -1,8 +1,15 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import themesCss from "../tokens/themes.css?raw";
 import { Board } from "./Board";
 import { cellOf, coordinateAtCell, isDarkSquare } from "./types";
+
+const themesCss = readFileSync(
+  join(dirname(fileURLToPath(import.meta.url)), "../tokens/themes.css"),
+  "utf8",
+);
 
 afterEach(cleanup);
 
@@ -56,6 +63,26 @@ describe("Board", () => {
     expect(square.querySelector(".oxeli-marker--selected")).not.toBeNull();
     expect(square.querySelector(".oxeli-marker--check")).not.toBeNull();
     expect(square.querySelectorAll(".oxeli-marker")).toHaveLength(3);
+  });
+
+  it("uses squareLabel when provided", () => {
+    render(
+      <Board
+        label="board"
+        pieces={[{ coordinate: "45", kind: "e", side: "positive" }]}
+        squareLabel={(coordinate, piece) =>
+          piece ? `${coordinate} ${piece.kind}` : coordinate
+        }
+      />,
+    );
+    expect(screen.getByRole("button", { name: "45 e" })).toBeTruthy();
+  });
+
+  it("drops the coordinate gutter when showCoordinates is false", () => {
+    const { container } = render(<Board label="board" showCoordinates={false} />);
+    expect(container.querySelector(".oxeli-board__frame--bare")).not.toBeNull();
+    expect(container.querySelector(".oxeli-board__row-labels")).toBeNull();
+    expect(container.querySelector(".oxeli-board__col-labels")).toBeNull();
   });
 });
 

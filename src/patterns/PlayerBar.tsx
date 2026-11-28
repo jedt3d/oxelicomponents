@@ -22,12 +22,10 @@ export function PlayerBar({
 }: PlayerBarProps) {
   return (
     <div className={cx("oxeli-player-bar", className)} {...rest}>
-      <Piece kind="o" side={side} size={28} label={pieceLabel} />
-      <div className="oxeli-player-bar__text">
-        <div className="oxeli-text-h3">{name}</div>
-        {meta ? <div className="oxeli-player-bar__meta oxeli-text-small">{meta}</div> : null}
-      </div>
-      {trailing}
+      <Piece kind="o" side={side} size={48} label={pieceLabel} />
+      <div className="oxeli-player-bar__name oxeli-text-h3">{name}</div>
+      {meta ? <div className="oxeli-player-bar__meta oxeli-text-small">{meta}</div> : null}
+      {trailing ? <div className="oxeli-player-bar__trailing">{trailing}</div> : null}
     </div>
   );
 }

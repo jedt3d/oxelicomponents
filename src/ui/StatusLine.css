@@ -1,13 +1,15 @@
 .oxeli-status-line {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: var(--oxeli-ui-space-16);
   min-height: 56px;
   width: 100%;
-  max-width: 800px;
-  padding: 0 var(--oxeli-ui-space-4);
-  border-radius: var(--oxeli-ui-radius-2);
-  background: var(--oxeli-ui-surface);
-  color: var(--oxeli-ui-text);
   box-sizing: border-box;
+  background: transparent;
+}
+
+.oxeli-status-line__message {
+  color: var(--oxeli-ui-muted-text);
+  min-width: 0;
 }

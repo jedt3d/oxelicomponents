@@ -2,15 +2,26 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--oxeli-ui-space-4);
+  gap: var(--oxeli-ui-space-16);
   min-height: var(--oxeli-layout-header-height);
   width: 100%;
   box-sizing: border-box;
   color: var(--oxeli-ui-text);
 }
 
+.oxeli-header__end {
+  display: flex;
+  align-items: center;
+  gap: var(--oxeli-ui-space-12);
+  margin-left: auto;
+}
+
+.oxeli-header__caption {
+  color: var(--oxeli-ui-muted-text);
+}
+
 .oxeli-header__actions {
   display: flex;
   align-items: center;
-  gap: var(--oxeli-ui-space-3);
+  gap: var(--oxeli-ui-space-12);
 }

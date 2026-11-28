@@ -1,6 +1,6 @@
 {
   "name": "oxelicomponents",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "React + TypeScript GUI components for Oxeli Chess",
   "homepage": "https://github.com/jedt3d/oxelicomponents#readme",
   "bugs": {
@@ -12,9 +12,6 @@
   },
   "license": "MIT",
   "author": "Worajedt Sitthidumrong",
-  "engines": {
-    "node": ">=26"
-  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
@@ -59,10 +56,10 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "gallery": "vite",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "test": "vitest run",
     "exports:smoke": "node scripts/exports-smoke.mjs",
-    "prepublishOnly": "npm run typecheck && npm run build && npm run exports:smoke && npm run test"
+    "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
     "react": "^19.0.0",

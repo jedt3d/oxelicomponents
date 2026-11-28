@@ -13,61 +13,63 @@
 
 .oxeli-player-bar {
   justify-content: flex-start;
-  gap: var(--oxeli-ui-space-3);
+  gap: var(--oxeli-ui-space-16);
   min-height: 56px;
-  padding: 0 var(--oxeli-ui-space-4);
-  border-radius: var(--oxeli-ui-radius-2);
-  background: var(--oxeli-ui-surface);
+  background: transparent;
 }
 
-.oxeli-player-bar__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+.oxeli-player-bar__name {
+  flex-shrink: 0;
 }
 
 .oxeli-player-bar__meta {
   color: var(--oxeli-ui-muted-text);
+  min-width: 0;
+}
+
+.oxeli-player-bar__trailing {
+  margin-left: auto;
 }
 
 .oxeli-move-row {
-  gap: var(--oxeli-ui-space-4);
+  gap: 24px;
   min-height: 48px;
-  padding: 0 var(--oxeli-ui-space-3);
+  padding: 0 var(--oxeli-ui-space-16);
   background: var(--oxeli-ui-surface-alt);
-  border-radius: var(--oxeli-ui-radius-1);
+  border-radius: var(--oxeli-ui-radius-8);
   font-family: var(--oxeli-font-mono);
   font-size: 18px;
   font-weight: 400;
   line-height: 1.4;
+  color: var(--oxeli-ui-text);
 }
 
 .oxeli-move-row__number {
-  min-width: 2ch;
-  color: var(--oxeli-ui-muted-text);
+  width: 56px;
+  flex-shrink: 0;
 }
 
 .oxeli-move-row__side {
-  min-width: 4ch;
+  width: 190px;
+  flex-shrink: 0;
 }
 
 .oxeli-lesson-row,
 .oxeli-setting-row,
 .oxeli-topic-row,
 .oxeli-selectable-card {
-  gap: var(--oxeli-ui-space-3);
   border: 0;
   background: transparent;
   text-align: left;
   cursor: pointer;
-  font: inherit;
 }
 
 .oxeli-lesson-row {
+  gap: var(--oxeli-ui-space-12);
   min-height: 38px;
-  padding: var(--oxeli-ui-space-2) var(--oxeli-ui-space-3);
-  border-radius: var(--oxeli-ui-radius-1);
+  padding: 0 var(--oxeli-ui-space-12);
+  border-radius: var(--oxeli-ui-radius-8);
+  border: 1px solid transparent;
 }
 
 .oxeli-lesson-row:hover:not(:disabled) {
@@ -78,21 +80,49 @@
   background: var(--oxeli-ui-accent-soft);
 }
 
+.oxeli-lesson-row--current .oxeli-lesson-row__leading {
+  color: var(--oxeli-ui-accent);
+}
+
+.oxeli-lesson-row--current:hover:not(:disabled) {
+  border-color: var(--oxeli-ui-accent);
+  background: var(--oxeli-ui-accent-soft);
+}
+
+.oxeli-lesson-row--completed .oxeli-lesson-row__leading {
+  color: var(--oxeli-ui-muted-text);
+}
+
 .oxeli-lesson-row--locked {
-  opacity: 0.55;
+  color: var(--oxeli-ui-muted-text);
   cursor: not-allowed;
 }
 
-.oxeli-lesson-row:focus-visible,
-.oxeli-topic-row:focus-visible,
-.oxeli-selectable-card:focus-visible {
-  outline: 2px solid var(--oxeli-ui-accent);
-  outline-offset: 2px;
+.oxeli-lesson-row:focus-visible {
+  outline: 2px solid var(--oxeli-ui-text);
+  outline-offset: -2px;
 }
 
-.oxeli-lesson-row__leading,
+.oxeli-topic-row:focus-visible {
+  outline: 2px solid var(--oxeli-ui-text);
+  outline-offset: -2px;
+}
+
+.oxeli-selectable-card:focus-visible {
+  outline: 2px solid var(--oxeli-ui-accent);
+  outline-offset: -2px;
+}
+
+.oxeli-lesson-row__leading {
+  flex-shrink: 0;
+  width: 32px;
+  text-align: center;
+}
+
 .oxeli-lesson-row__trailing {
   flex-shrink: 0;
+  margin-left: auto;
+  color: var(--oxeli-ui-muted-text);
 }
 
 .oxeli-lesson-row__label {
@@ -100,33 +130,37 @@
   min-width: 0;
 }
 
-.oxeli-lesson-row__trailing {
-  color: var(--oxeli-ui-muted-text);
-}
-
 .oxeli-setting-row {
+  gap: var(--oxeli-ui-space-16);
   min-height: 76px;
   justify-content: space-between;
-  padding: var(--oxeli-ui-space-3) var(--oxeli-ui-space-4);
-  border-radius: var(--oxeli-ui-radius-2);
   cursor: default;
 }
 
-.oxeli-setting-row:hover {
-  background: var(--oxeli-ui-surface-alt);
+.oxeli-setting-row__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.oxeli-setting-row__description {
+  color: var(--oxeli-ui-muted-text);
 }
 
 .oxeli-topic-row {
+  gap: 6px;
   min-height: 104px;
   align-items: flex-start;
   flex-direction: column;
-  padding: var(--oxeli-ui-space-4);
-  border-radius: var(--oxeli-ui-radius-2);
-  background: var(--oxeli-ui-surface-alt);
+  padding: var(--oxeli-ui-space-16);
+  border-radius: var(--oxeli-ui-radius-12);
+  background: transparent;
 }
 
-.oxeli-topic-row:hover:not(:disabled) {
-  background: var(--oxeli-ui-accent-soft);
+.oxeli-topic-row:hover:not(:disabled),
+.oxeli-topic-row:active:not(:disabled) {
+  background: var(--oxeli-ui-surface-alt);
 }
 
 .oxeli-topic-row__summary {
@@ -137,29 +171,33 @@
   min-height: 92px;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--oxeli-ui-space-2);
-  padding: var(--oxeli-ui-space-6);
+  gap: 4px;
+  padding: var(--oxeli-ui-space-16) var(--oxeli-ui-space-32);
   border: 1px solid var(--oxeli-ui-border);
-  border-radius: var(--oxeli-ui-radius-3);
+  border-radius: var(--oxeli-ui-radius-20);
   background: var(--oxeli-ui-surface-alt);
 }
 
-.oxeli-selectable-card:hover:not(:disabled) {
+.oxeli-selectable-card--selected {
   background: var(--oxeli-ui-accent-soft);
+  border-color: var(--oxeli-ui-border);
+  color: var(--oxeli-ui-text);
 }
 
-.oxeli-selectable-card--selected {
-  border-color: var(--oxeli-ui-accent);
-  background: var(--oxeli-ui-accent-soft);
+.oxeli-selectable-card--selected .oxeli-selectable-card__description {
+  color: var(--oxeli-ui-text);
 }
 
 .oxeli-selectable-card__description {
   color: var(--oxeli-ui-muted-text);
 }
 
-.oxeli-selectable-card:disabled,
+.oxeli-selectable-card:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
 .oxeli-lesson-row:disabled,
 .oxeli-topic-row:disabled {
-  opacity: 0.45;
   cursor: not-allowed;
 }

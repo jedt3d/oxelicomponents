@@ -3,29 +3,31 @@
   align-items: center;
   width: 100%;
   min-height: 56px;
-  padding: 0 var(--oxeli-ui-space-4);
+  padding: 0 var(--oxeli-ui-space-16);
   border: 0;
-  border-radius: var(--oxeli-ui-radius-2);
+  border-radius: var(--oxeli-ui-radius-12);
   background: transparent;
-  color: var(--oxeli-ui-nav-text);
+  color: var(--oxeli-ui-nav-muted);
   text-align: left;
   cursor: pointer;
 }
 
-.oxeli-navigation-item:hover:not(:disabled) {
+.oxeli-navigation-item:hover:not(:disabled),
+.oxeli-navigation-item:active:not(:disabled) {
   background: var(--oxeli-ui-nav-active);
 }
 
 .oxeli-navigation-item--selected {
   background: var(--oxeli-ui-nav-active);
+  color: var(--oxeli-ui-nav-text);
 }
 
 .oxeli-navigation-item:disabled {
-  color: var(--oxeli-ui-nav-muted);
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .oxeli-navigation-item:focus-visible {
-  outline: 2px solid var(--oxeli-ui-accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--oxeli-ui-nav-text);
+  outline-offset: -2px;
 }

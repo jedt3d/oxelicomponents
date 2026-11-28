@@ -30,15 +30,15 @@
   --oxeli-ui-success-soft: #e4eddf;
   --oxeli-ui-overlay: #211b15;
 
-  --oxeli-ui-space-2: 8px;
-  --oxeli-ui-space-3: 12px;
-  --oxeli-ui-space-4: 16px;
-  --oxeli-ui-space-5: 24px;
-  --oxeli-ui-space-6: 32px;
-  --oxeli-ui-space-7: 40px;
-  --oxeli-ui-radius-1: 8px;
-  --oxeli-ui-radius-2: 12px;
-  --oxeli-ui-radius-3: 20px;
+  --oxeli-ui-space-8: 8px;
+  --oxeli-ui-space-12: 12px;
+  --oxeli-ui-space-16: 16px;
+  --oxeli-ui-space-24: 24px;
+  --oxeli-ui-space-32: 32px;
+  --oxeli-ui-space-40: 40px;
+  --oxeli-ui-radius-8: 8px;
+  --oxeli-ui-radius-12: 12px;
+  --oxeli-ui-radius-20: 20px;
 
   --oxeli-font-sans: "Noto Sans", "Noto Sans Thai", sans-serif;
   --oxeli-font-mono: "JetBrains Mono", ui-monospace, monospace;
