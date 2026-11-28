@@ -2,6 +2,8 @@
 
 React 19 + TypeScript GUI components for **Oxeli Chess**.
 
+Oxeli Chess — the game and the physical board — was designed by **Mr. Prinya Rojarayanont**.
+
 ```bash
 npm install oxelicomponents
 ```
@@ -13,10 +15,12 @@ import { Board, Button, Navigation, themeProps } from "oxelicomponents";
 
 **Pieces are placeholders** — blank discs until Figma SVGs ship; a board cannot yet show which piece is which. Fonts (Noto Sans / Noto Sans Thai / JetBrains Mono) are **not** bundled; load them in the app.
 
-Visual source: [Oxeli Chess — Game Design (Figma)](https://www.figma.com/design/DlbUksFyYP59vqLBH5oB3f/Oxeli-Chess-%E2%80%94-Game-Design).  
-Node map: [`figma/map.json`](./figma/map.json).
+Visual source:
 
-Code is MIT. Piece outlines and the Oxeli name are the inventor’s — confirm art licensing before treating a release as final product art.
+- Figma Community: [Oxeli Chess — Game Design](https://www.figma.com/community/file/1708360762372321742/oxeli-chess-game-design)
+- Working file: [Oxeli Chess — Game Design](https://www.figma.com/design/DlbUksFyYP59vqLBH5oB3f/Oxeli-Chess-%E2%80%94-Game-Design) · node map [`figma/map.json`](./figma/map.json)
+
+Code is MIT. Piece outlines and the Oxeli name belong with the game’s designer — confirm art licensing before treating a release as final product art.
 
 ## Local development
 
@@ -29,7 +33,7 @@ npm run test
 npm run gallery
 ```
 
-CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) · Publish: [`docs/npm-publish.md`](docs/npm-publish.md)
+CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) · Publish: [`docs/npm-publish.md`](docs/npm-publish.md) · Agent handoff: [`CHANGELOG.md`](./CHANGELOG.md)
 
 Board coordinates are Oxeli (`"45"` = column 4, row 5), not chess `e4`. React 19 + ESM.
 

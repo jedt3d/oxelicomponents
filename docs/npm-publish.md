@@ -53,4 +53,7 @@ Tag **without** the `v` must equal `package.json` `version` (`v0.0.2` ↔ `0.0.2
 
 ## Art / licence reminder
 
-Code is MIT. Piece outlines and the Oxeli name are the inventor’s — confirm art licensing before treating a public npm release as final product art.
+Oxeli Chess (game + physical board) designed by **Mr. Prinya Rojarayanont**.  
+Figma Community: [Oxeli Chess — Game Design](https://www.figma.com/community/file/1708360762372321742/oxeli-chess-game-design).
+
+Code is MIT. Piece outlines and the Oxeli name belong with the game’s designer — confirm art licensing before treating a public npm release as final product art.

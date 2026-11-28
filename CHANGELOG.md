@@ -25,6 +25,14 @@ Format:
 
 ### Done
 
+- Documented **Mr. Prinya Rojarayanont** as designer of Oxeli Chess (game + physical board). Added Figma Community link (`1708360762372321742`) in README, AGENTS, `docs/npm-publish.md`, and `figma/map.json` (kept working-file key `DlbUksFyYP59vqLBH5oB3f`).
+
+---
+
+## 2026-11-28 — @Cursor
+
+### Done
+
 - Owner: track `CHANGELOG.md` again. Removed it from `.gitignore`; AGENTS points at the in-repo file. (`.claude/` stays ignored.)
 
 ### Notes for @Claude / owner

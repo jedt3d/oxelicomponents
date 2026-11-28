@@ -2,6 +2,8 @@
 
 React 19 + TypeScript GUI package for Oxeli Chess. Source of visual truth is Figma; source of API truth is this repo’s exports. ESM only.
 
+**Credit:** Oxeli Chess (the game and the physical board) was designed by **Mr. Prinya Rojarayanont**.
+
 ## Agent handoff
 
 Use [`CHANGELOG.md`](./CHANGELOG.md) as the cross-agent channel (tracked in git).
@@ -15,7 +17,7 @@ Use [`CHANGELOG.md`](./CHANGELOG.md) as the cross-agent channel (tracked in git)
 - GitHub CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (Node from `.nvmrc`).
 - npm publish: [`.github/workflows/publish.yml`](.github/workflows/publish.yml) on tag `v*` only — see [`docs/npm-publish.md`](./docs/npm-publish.md).
 - Do **not** cut a tag / publish unless the owner asks.
-- **Commit no pulled art** (pieces, squares, markers, wordmark) until the owner says the inventor has approved. Public `main` is a publication.
+- **Commit no pulled art** (pieces, squares, markers, wordmark) until the owner says the designer has approved. Public `main` is a publication.
 
 ## Dependencies
 
@@ -23,7 +25,8 @@ Ask the owner before adding any dependency. An install is a download.
 
 ## Figma
 
-- File: [Oxeli Chess — Game Design](https://www.figma.com/design/DlbUksFyYP59vqLBH5oB3f/Oxeli-Chess-%E2%80%94-Game-Design)
+- Community: [Oxeli Chess — Game Design](https://www.figma.com/community/file/1708360762372321742/oxeli-chess-game-design)
+- Working file: [Oxeli Chess — Game Design](https://www.figma.com/design/DlbUksFyYP59vqLBH5oB3f/Oxeli-Chess-%E2%80%94-Game-Design)
 - Key: `DlbUksFyYP59vqLBH5oB3f`
 - Node map (in-repo, not Code Connect): [`figma/map.json`](./figma/map.json)
 - Before implementing or updating a UI surface: open a Figma session, pull the target node with `get_design_context` (+ screenshot), then adapt to this package — do not paste absolute-layout prototypes as production API.
@@ -32,7 +35,7 @@ Ask the owner before adding any dependency. An install is a download.
 
 ## Art
 
-Art comes only through the Figma file. Never draw a piece with a font, never copy the inventor’s font file, and take nothing from `OxeliChess/reference/` or `OxeliChess/ref-design/`. Gallery-only fonts may live under `gallery/fonts/` when the owner points to the OFL files — never in npm `files`.
+Art comes only through the Figma file. Never draw a piece with a font, never copy the designer’s font file, and take nothing from `OxeliChess/reference/` or `OxeliChess/ref-design/`. Gallery-only fonts may live under `gallery/fonts/` when the owner points to the OFL files — never in npm `files`.
 
 ## Package layers
 
